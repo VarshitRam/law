@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        nav{
+            margin: 0;
+            display: flex;
+            box-sizing: border-box;
+            justify-content: space-evenly;
+            font-family:Georgia, 'Times New Roman', Times, serif;
+            color: white;
+            position: fixed;
+            width: 100%;
+            height: 100px;
+            padding: 20px;
+            background-color: black;
+        }
+        nav>.nav-right{
+            display: flex;
+            gap: 10px;
+        }
+        .header{
+            height: 100vh;
+        }
+        .header-part{
+            position: absolute;
+            top: 100px;
+            left: 700px;
+            color: white;
+        }
+        .lawtxt{
+            font-weight: 1em;
+        }
+        .headertxt{
+            border: 1px solid lightgray;
+            padding-left: 20px;
+            width: 190px;
+            padding-right: 10px;
+            padding-bottom: 10px;
+            padding-top: 10px;
+        }
+        .headertxt:hover{
+            background-color: white;
+            color: black;
+            cursor: pointer;
+        }
+        .page1 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding-left: 200px;
+            padding-right: 200px;
+        }
+        .images {
+            display: grid;
+        }
+        .img-main {
+            width: 100%;
+        }
+        .img-overlap {
+            width: 60%;
+            margin-left: 400px;      
+            margin-top: -150px;    
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+        .content{
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            font-size: 1em;
+            color: lightslategray;
+            align-items: center;
+            margin-right: 200px;
+        }
+        .page2{
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background-color: whitesmoke;
+            height: 50vh;
+        }
+        .page2>*{
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+        .gol,.lawbook,.hall{
+            border: 2px solid lightgray;
+            border-radius: 50%;
+        }
+        .img1,.img2,.img3{
+            padding-left: 100px;
+        }
+        .goltxt{
+            padding-left: 70px;
+        }
+        .lawtxt{
+            padding-left: 40px;
+        }
+        .halltxt{
+            padding-left: 80px;
+        }
+        .goltxt1,.lawtxt1,.halltxt1{
+            color: lightslategray;
+        }
+        .page3{
+            margin-bottom: 200px;
+        }
+        .page3-head{
+            margin-top: -300px;
+            margin-left: 400px;
+            color: white;
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            font-size: 3em;
+        }
+        .page3-cont{
+            margin-top: 20px;
+            margin-left: 400px;
+            color: white;
+            font-size: 1em;
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+        }
+        .page3-cont1{
+            margin-top: 10px;
+            margin-left: 375px;
+            color: white;
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+        }
+        .page3-btn{
+            margin-left: 525px;
+            position: relative;
+            margin-top: 50px;
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            box-sizing: border-box;
+            border: 1px solid lightgray;
+            color: white;
+            padding-left: 10px;
+            width: 140px;
+        }
+        .page3-btn:hover{
+            color: black;
+            background-color: white;
+            cursor: pointer;
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+        }
+        .page4{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+        .page4>*{
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            font-weight: lighter;
+        }
+        .page4-txt,.page4-txt1,.page4-txt2{
+            color: lightslategray;
+        }
+        .page5{
+            display: flex;
+            margin-bottom: 150px;
+        }
+        .img6{
+            margin-left: -250px;
+            margin-bottom: 100px;
+        }
+        .page5-cont{
+            margin-left: 100px;
+        }
+        .page5-cont>*{
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            color: lightslategray;
+            font-size: 1.2em;
+        }
+        .page5-plus>*{
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            color: black;
+            font-size: 1.2em;
+        }
+        .page6{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            margin-bottom: 150px;
+        }
+        .page6-cont,.page6-cont1,.page6-cont2{
+            margin-top: -100px;
+            color: white;
+            padding-left: 20px;
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            font-size: 1.2em;
+            font-weight: lighter;
+        }
+        .page7{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 300px;
+        }
+        .page7{
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            font-size: 1.2em;
+            font-weight: lighter;
+        }
+        .page8{
+            background-color: whitesmoke;
+        }
+        .page8{
+            display: flex;
+            justify-content: center;
+            margin-bottom: 100px;
+            height: 50vh;
+        }
+        .page8-cont{
+            background-color: white;
+            width: 75vh;
+            height: 75vh;
+            padding-left: 200px;
+            border: 2px solid whitesmoke;
+            box-sizing: border-box;
+            padding-top: 100px;
+            margin-bottom: 60px;
+            margin-bottom: 10px;
+            padding-bottom: -20px;
+            margin-top: -100px;
+        }
+        .page8-img,.page8-cont{
+            margin-top: -250px;
+            padding-left: 100px;
+            padding-bottom: 10px;
+        }
+        .page8-cont>*{
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+        }
+        .page8-img1{
+            padding-left: 150px;
+        }
+        .criminal{
+            padding-left: 120px;
+            padding-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: lighter;
+        }
+        .criminal1{
+            color: lightslategray;
+            padding-bottom: 10px;
+        }
+        .criminal2{
+            color: lightslategray;
+            padding-bottom: 10px;
+        }
+        .criminal3{
+            color: lightslategray;
+            padding-bottom: 10px;
+        }
+        .page9-head{
+            margin-top: -600px;
+            margin-left: 700px;
+            color: white;
+        }
+        .page9-head>.dash{
+            font-size: 1.5em;
+            font-weight: bolder;
+            margin-bottom: 30px;
+        }
+        .page9-head>.txt1{
+            font-size: 2em;
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            font-weight:normal;
+            margin-left: -30px;
+            margin-bottom: 10px;
+        }
+        .page9-head>.txt2,.txt3,.txt4{
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            margin-bottom: 5px;
+        }
+        .page9-head>.txt2{
+            margin-left: -240px;
+        }
+        .page9-head>.txt3{
+            margin-left: -260px;
+        }
+        .page9-head>.txt4{
+            margin-left: -200px;
+        }
+        .page9-box{
+            display: flex;
+            margin-bottom: 600px;
+        }
+        .page9-box1{
+            border: 2px solid white;
+            position: absolute;
+            width: 310px;
+            background-color: white;
+            margin-left: 200px;
+            margin-top: 50px;
+            border-radius: 10px;
+        }
+        .page9-box1>*{
+            padding-left: 100px;
+            padding-top: 5px;
+        }
+        .img12{
+            border-radius: 50%;
+            margin-left: -35px;
+        }
+        .page9-box2{
+            border: 2px solid white;
+            position: absolute;
+            width: 310px;
+            background-color: white;
+            margin-left: 600px;
+            margin-top: 50px;
+            border-radius: 10px;
+        }
+        .page9-box2>*{
+            padding-left: 100px;
+            padding-top: 5px;
+        }
+        .img13{
+            border-radius: 50%;
+            margin-left: -35px;
+        }
+        .page9-box3{
+            border: 2px solid white;
+            position: absolute;
+            width: 310px;
+            background-color: white;
+            margin-left: 1000px;
+            margin-top: 50px;
+            border-radius: 10px;
+        }
+        .page9-box3>*{
+            padding-left: 100px;
+            padding-top: 5px;
+        }
+        .img14{
+            border-radius: 50%;
+            margin-left: -35px;
+        }
+        .page10{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        .page10>*{
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+        }
+        .page10>.happy{
+            margin-bottom: 10px;
+        }
+        .page11{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 100px;
+        }
+        .img15{
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+        *{
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            font-weight: lighter;
+        }
+        .page12{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: whitesmoke;
+            padding-top: 100px;
+            padding-bottom: 10px;
+        }
+        .img16,.img17,.img18{
+            margin-right: 20px;
+            border: 2px solid lightgray;
+            border-radius: 50%;
+        }
+        .page12-cont,.page12-cont1,.page12-cont2{
+            margin-right: 20px;
+        }
+        .page13{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: whitesmoke;
+            padding-bottom: 150px;
+            margin-bottom: 100px;
+        }
+        .img19,.img20,.img21{
+            margin-right: 20px;
+            border: 2px solid lightgray;
+            border-radius: 50%;
+        }
+        .page13-cont,.page13-cont1,.page13-cont2{
+            margin-right: 20px;
+        }
+        .page14{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+        .page14-dash{
+            font-size: 2em;
+            font-weight: bolder;
+            color: blue;
+        }
+        .git{
+            font-size: 2em;
+            font-weight: lighter;
+            margin-bottom: 10px;
+        }
+        .page14-txt1,.page14-txt2,.page14-txt3{
+            color: lightslategray;
+        }
+        .page15 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+            margin-bottom: 200px;
+        }
+        .form p {
+            margin-bottom: 6px;
+            color: #9aa3ad;
+            font-size: 14px;
+        }
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 25px;
+        }
+        input,textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+        textarea {
+            height: 220px;
+            margin-bottom: 25px;
+        }
+        .contact .label {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #9aa3ad;
+        }
+        .contact p {
+            margin: 6px 0;
+            color: #333;
+        }
+        .send{
+            border: 2px solid lightgray;
+            width: 120px;
+            padding: 10px;
+        }
+        .send:hover{
+            color: white;
+            background-color: black;
+        }
+        .page16{
+            background-color: whitesmoke;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 50vh;
+        }
+        .facebook,.twitter{
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <p>LAW</p>
+        <div class="nav-right">
+            <p>Home</p>
+            <p>About</p>
+            <p>Why</p>
+            <p>Practicing Areas</p>
+            <p>Attorneys</p>
+            <p>Testimonials</p>
+            <p>Contact</p>
+        </div>
+    </nav>
+    <div class="header">
+        <img src="./image.png" class="lawyer" width="1505">
+        <div class="header-part">
+            <p style="font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 50px;" class="lawtxt">The Law Firm</p>
+            <p style="font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 20px;">A free template by <span style="color: blue;">uicookies.com</span> for Law Firm</p>
+            <br>
+            <br>
+            <div class="headertxt">
+                <p style="font-family: Helvetica Neue, Helvetica, Arial, sans-serif;">FREE CONSULTATION</p>
+            </div>
+        </div>
+    </div>
+    <div class="page1">
+        <div class="content">
+                <p style="color: blue; font-size: 2em;">____</p>
+                <h2 style="color: black; font-size: 2em;">Who We Are</h2>
+                <p>
+                    Far far away, behind the word mountains, far from
+                    the countries Vokalia and Consonantia, there live
+                    the blind texts. Separated they live in
+                    Bookmarksgrove right at the coast of the
+                    Semantics, a large language ocean.
+                </p>
+                <p>
+                    A small river named Duden flows by their place and
+                    supplies it with the necessary regelialia. It is a
+                    paradisematic country, in which roasted parts of
+                    sentences fly into your mouth.
+                </p>
+            </div>
+        <div class="images">
+            <img src="https://uicookies.com/demo/theme/law/assets/images/600x450_img_2.jpg" class="img-main">
+            <img src="https://uicookies.com/demo/theme/law/assets/images/800x500_img_1.jpg" class="img-overlap">
+        </div>
+    </div>
+    <br>
+    <br>
+    <div class="page2">
+        <div class="group">
+            <div class="img1"><img src="./group.png" class="gol" width="50"></div>
+            <p style="font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 1em;" class="goltxt">Group of Lawyers</p>
+            <p class="goltxt1">Far far away, behind the word mountains, <br>
+                 the countries Vokalia and <br>
+                Consonantia, there live the blind texts.</p>
+        </div>
+        <div class="law">
+            <div class="img2"><img src="./lawbook.png" class="lawbook" width="50"></div>
+            <p class="lawtxt">No One is Above The Law</p>
+            <p class="lawtxt1">Separated they live in Bookmarksgrove <br>
+                right at the coast of the Semantics, a large <br>
+                language ocean.</p>
+        </div>
+        <div class="hoj">
+            <div class="img3"><img src="./hall.png" class="hall" width="50"></div>
+            <p class="halltxt">Hall of Justice</p>
+            <p class="halltxt1">A small river named Duden flows by their <br>
+                place and supplies it with the necessary <br>regelialia.</p>
+        </div>
+    </div>
+    <div class="page3">
+        <img src="800x500_img_1.jpg" class="img4" width="100%" height="400">
+        <div class="page3-head">Free Consultation</div>
+        <div class="page3-cont">Far far away, behind the word mountains, far from the</div>
+        <div class="page3-cont1">countries Vokalia and Consonantia, there live the blind texts.</div>
+        <div class="page3-btn">
+            <p>GET STARTED</p>
+        </div>
+    </div>
+    <br>
+    <br>
+    <div class="page4">
+        <p style="color: blue;">_______</p>
+        <h1 class="page4-head" style="font-size: 3em;">Why Us</h1>
+        <p class="page4-txt">Far far away, behind the word mountains, far from the countries Vokalia and</p>
+        <p class="page4-txt1">Consonantia, there live the blind texts. Separated they live in Bookmarksgrove</p>
+        <p class="page4-txt2">right at the coast of the Semantics, a large language ocean.</p>
+    </div>
+    <div class="page5">
+        <div class="page5-img">
+        <img src="https://uicookies.com/demo/theme/law/assets/images/800x500_img_1.jpg" class="img5" width="500">
+        <img src="https://uicookies.com/demo/theme/law/assets/images/600x450_img_2.jpg" class="img6">
+        </div>
+        <div class="page5-cont">
+            <p>Property & Business Law</p>
+            <hr>
+            <p>Faminily Law</p>
+            <hr>
+            <p>Commercial Ligitation</p>
+            <hr>
+            <p>Injury Compenastion</p>
+            <hr>
+        </div>
+        <div class="page5-plus">
+            <p>+</p>
+            <hr>
+            <p>+</p>
+            <hr>
+            <p>+</p>
+            <hr>
+            <p>+</p>
+            <hr>
+        </div>
+    </div>
+    <div class="page6">
+        <img src="https://uicookies.com/demo/theme/law/assets/images/1900x1200_img_4.jpg" class="img7" width="502">
+        <img src="https://uicookies.com/demo/theme/law/assets/images/1900x1200_img_2.jpg" class="img8" width="502">
+        <img src="https://uicookies.com/demo/theme/law/assets/images/1900x1200_img_3.jpg" class="img9" width="502">
+        <div class="page6-cont">
+            <p>Criminal Law</p>
+            <p style="color: lightgreen;">Read More</p>
+        </div>
+        <div class="page6-cont1">
+            <p>Migration Law</p>
+            <p style="color: lightgreen">Read More</p>
+        </div>
+        <div class="page6-cont2">
+            <p>Civil Rights</p>
+            <p style="color: lightgreen;">Read More</p>
+        </div>
+    </div>
+    <div class="page7">
+        <p style="color: blue; font-size: 1.5em; font-weight:bolder;">_____</p>
+        <p style="font-size: 1.5em; font-weight: lighter;">Practicing Areas</p>
+        <div class="page7-cont1" style="color: lightslategray;">Far far away, behind the word mountains, far from the countries Vokalia and</div>
+        <div class="page7-cont2" style="color: lightslategray;">Consonantia, there live the blind texts. Separated they live in Bookmarksgrove</div>
+        <div class="page7-cont3" style="color: lightslategray;">right at the coast of the Semantics, a large language ocean.</div>
+    </div>
+    <div class="page8">
+        <div class="page8-img">
+            <img src="https://uicookies.com/demo/theme/law/assets/images/1900x1200_img_4.jpg" class="img10" width="500" height="520">
+        </div>
+        <div class="page8-cont">
+            <div class="page8-img1">
+            <img src="./handcuffs.png" class="handcuffs" width="75"></div>
+            <div class="criminal">Criminal Law</div>
+            <div class="criminal1">
+            Far far away, behind the word mountains, far from the <br>
+                countries Vokalia and Consonantia, there live the blind <br>
+                texts. Separated they live in Bookmarksgrove right at <br>
+                the coast of the Semantics, a large language ocean.
+            </div>
+            <div class="criminal2">
+            A small river named Duden flows by their place and <br>
+                supplies it with the necessary regelialia. It is a <br>
+                paradisematic country, in which roasted parts of <br>
+                sentences fly into your mouth.
+            </div>
+            <div class="criminal3">
+            Even the all-powerful Pointing has no control about the <br>
+                blind texts it is an almost unorthographic life One day <br>
+                however a small line of blind text by the name of Lorem <br>
+                Ipsum decided to leave for the far World of Grammar.
+            </div>
+        </div>
+    </div>
+    <div class="page9">
+        <div class="page9-img">
+        <img src="./flag.jpg" class="img11" width="100%" height="50%"></div>
+        <div class="page9-head">
+        <div class="dash">______</div>
+        <div class="txt1">Attorneys</div>
+        <div class="txt2">Far far away, behind the word mountains, far from the countries Vokalia and</div>
+        <div class="txt3">Consonantia, there live the blind texts. Separated they live in Bookmarksgrove</div>
+        <div class="txt4">right at the coast of the Semantics, a large language ocean.</div>
+        </div>
+    </div>
+    <div class="page9-box">
+        <div class="page9-box1">
+        <img src="https://uicookies.com/demo/theme/law/assets/images/square_img_5.jpg" class="img12" width="200">
+        <p style="font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 1.3em; font-weight: lighter;">Richard Wilson</p>
+        <p style="font-family:Helvetica Neue, Helvetica, Arial, sans-serif;">Family Lawyer</p>
+        <div class="page9-box1txt" style="font-family:Helvetica Neue, Helvetica, Arial, sans-serif; color: blue;">Read Full Bio</div>
+        </div>
+        <div class="page9-box2">
+        <img src="https://uicookies.com/demo/theme/law/assets/images/square_img_5.jpg" class="img13" width="200">
+        <p style="font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 1.3em; font-weight: lighter;">Richard Wilson</p>
+        <p style="font-family:Helvetica Neue, Helvetica, Arial, sans-serif;">Family Lawyer</p>
+        <div class="page9-box2txt" style="font-family:Helvetica Neue, Helvetica, Arial, sans-serif; color: blue;">Read Full Bio</div>
+        </div>
+        <div class="page9-box3">
+        <img src="https://uicookies.com/demo/theme/law/assets/images/square_img_5.jpg" class="img14" width="200">
+        <p style="font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 1.3em; font-weight: lighter;">Richard Wilson</p>
+        <p style="font-family:Helvetica Neue, Helvetica, Arial, sans-serif;">Family Lawyer</p>
+        <div class="page9-box3txt" style="font-family:Helvetica Neue, Helvetica, Arial, sans-serif; color: blue;">Read Full Bio</div>
+        </div>
+    </div>
+    <div class="page10">
+        <p style="color: blue; font-size: 1.5em; font-weight: bolder;">____</p>
+        <div class="happy" style="font-size: 2em; font-weight: lighter;">Happy Customers</div>
+        <div class="page10-txt1" style="color: lightslategray; font-weight: lighter;">Far far away, behind the word mountains, far from the countries Vokalia and</div>
+        <div class="page10-txt2" style="color: lightslategray; font-weight: lighter;">Consonantia, there live the blind texts. Separated they live in Bookmarksgrove</div>
+        <div class="page10-txt3" style="color: lightslategray; font-weight: lighter;">right at the coast of the Semantics, a large language ocean.</div>
+    </div>
+    <div class="page11">
+        <img src="https://uicookies.com/demo/theme/law/assets/images/square_img_5.jpg" class="img15" width="200">
+        <div class="page11-cont">
+            <p style="font-style: italic; font-weight: lighter;">“A small river named Duden flows by their place and supplies it with the <br>
+                necessary regelialia. It is a paradisematic country, in which roasted parts of <br>
+                sentences fly into your mouth.”
+            </p>
+            <br>
+            <p style="font-weight: lighter; color: lightslategray;">JOHN SMITH</p>
+            <p style="font-weight: lighter; color: lightslategray;">Designer at uicookies.com</p>
+        </div>
+    </div>
+    <div class="page12">
+        <img src="./group.png" class="img16" width="50">
+        <div class="page12-cont">
+            <p>Group of Lawyers</p>
+            <p style="color: lightslategray;">Far far away, behind the word <br>
+                mountains, far from the countries <br>
+                Vokalia and Consonantia, there live <br>
+                the blind texts.
+            </p>
+        </div>
+        <img src="./lawbook.png" class="img17" width="50">
+        <div class="page12-cont1">
+            <p>No One is Above The Law</p>
+            <p style="color: lightslategray;">Separated they live in <br>
+                Bookmarksgrove right at the coast <br>
+                of the Semantics, a large language <br>
+                ocean.
+            </p>
+        </div>
+        <img src="./hall.png" class="img18" width="50">
+        <div class="page12-cont2">
+            <p>Hall of Justice</p>
+            <p style="color: lightslategray;">It is a paradisematic country, in <br>
+                which roasted parts of sentences fly <br>
+                into your mouth decided to leave for <br>
+                the far World of Grammar.
+            </p>
+        </div>
+    </div>
+    <div class="page13">
+        <img src="./group.png" class="img19" width="50">
+        <div class="page13-cont">
+            <p>Group of Lawyers</p>
+            <p style="color: lightslategray;">Far far away, behind the word <br>
+                mountains, far from the countries <br>
+                Vokalia and Consonantia, there live <br>
+                the blind texts.
+            </p>
+        </div>
+        <img src="./hall.png" class="img20" width="50">
+        <div class="page13-cont1">
+            <p>No One is Above The Law</p>
+            <p style="color: lightslategray;">Separated they live in <br>
+                Bookmarksgrove right at the coast <br>
+                of the Semantics, a large language <br>
+                ocean.
+            </p>
+        </div>
+        <img src="./lawbook.png" class="img21" width="50">
+        <div class="page13-cont2">
+            <p>Hall of Justice</p>
+            <p style="color: lightslategray;">It is a paradisematic country, in <br>
+                which roasted parts of sentences fly <br>
+                into your mouth decided to leave for <br>
+                the far World of Grammar.
+            </p>
+        </div>
+    </div>
+    <div class="page14">
+        <p class="page14-dash">___</p>
+        <div class="git">Get In Touch</div>
+        <div class="page14-txt1">Far far away, behind the word mountains, far from the countries Vokalia and</div>
+        <div class="page14-txt2">Consonantia, there live the blind texts. Separated they live in Bookmarksgrove</div>
+        <div class="page14-txt3">right at the coast of the Semantics, a large language ocean.</div>
+    </div>
+    <div class="page15">
+        <div class="form">
+            <div class="row">
+            <div>
+                <p>Name</p>
+                <input type="text" class="text">
+            </div>
+            <div>
+                <p>Email</p> 
+                <input type="email">
+            </div>
+            </div>
+            <p>Message</p>
+            <textarea></textarea>
+            <p class="send">SEND MESSAGE</p>
+        </div>
+        <div class="contact">
+            <p class="label">EMAIL</p>
+            <p>probootstrap@gmail.com</p>
+
+            <p class="label">PHONE</p>
+            <p>+30 976 1382 9921</p>
+
+            <p class="label">FAX</p>
+            <p>+30 976 1382 9922</p>
+
+            <p class="label">ADDRESS</p>
+            <p>San Francisco, CA</p>
+            <p>4th Floor 8 Lower</p>
+            <p>San Francisco street, M1 50F</p>
+        </div>
+    </div>
+    <div class="page16">
+        <div class="page16-icons">
+            <ion-icon name="logo-facebook" class="facebook"></ion-icon>
+            <ion-icon name="logo-twitter" class="twitter"></ion-icon>
+            <ion-icon name="logo-linkedin" class="linkedin"></ion-icon>
+        </div>
+        <div class="page16-cont">
+            <p>© 2017 <span style="color: blue;">Law</span>. All Rights Reserved. Designed by <span style="color: blue;">uiCookies</span> Demo Images: Unsplash</p>
+        </div>
+    </div>
+</body>
+</html>
